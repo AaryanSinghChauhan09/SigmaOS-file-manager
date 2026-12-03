@@ -1,6 +1,6 @@
 //! SigmaFileManager - File Management System
 //!
-//! Provides comprehensive file management operations inspired by Linux file utilities.
+//! Provides comprehensive file management operations SigmaOS-native component
 //! Supports file operations, directory management, and file permissions.
 
 
