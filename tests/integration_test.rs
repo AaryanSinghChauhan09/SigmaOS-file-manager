@@ -9,7 +9,7 @@ mod tests {
     fn test_file_manager_lifecycle_aaa() -> Result<()> {
         let config = Config::default();
         let mut fm = FileManager::new(config);
-        
+
         assert_eq!(fm.status(), ComponentStatus::Stopped);
         fm.initialize()?;
         fm.start()?;
