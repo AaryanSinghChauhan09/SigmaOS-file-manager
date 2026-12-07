@@ -6,9 +6,10 @@
 extern crate alloc;
 
 use alloc::{collections::BTreeMap, string::String, vec::Vec};
+use serde::{Deserialize, Serialize};
 
 /// File type
-#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
 pub enum FileType {
     Regular,
     Directory,
@@ -21,7 +22,7 @@ pub enum FileType {
 }
 
 /// File permissions
-#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
 pub struct FilePermissions {
     pub owner_read: bool,
     pub owner_write: bool,
@@ -89,7 +90,7 @@ impl Default for FilePermissions {
 }
 
 /// File entry
-#[derive(Debug, Clone)]
+#[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct FileEntry {
     pub path: String,
     pub file_type: FileType,
@@ -133,6 +134,7 @@ impl FileEntry {
 }
 
 /// File manager
+#[derive(Debug, Default, Serialize, Deserialize)]
 pub struct SigmaFileManager {
     files: BTreeMap<String, FileEntry>,
 }
@@ -178,11 +180,76 @@ impl SigmaFileManager {
     pub fn total_size(&self) -> u64 {
         self.files.values().map(|f| f.size).sum()
     }
-}
 
-impl Default for SigmaFileManager {
-    fn default() -> Self {
-        Self::new()
+    /// Build a FileEntry from a real filesystem path.
+    #[cfg(unix)]
+    pub fn entry_from_path(path: &std::path::Path) -> std::io::Result<FileEntry> {
+        use std::os::unix::fs::{FileTypeExt, MetadataExt};
+        let md = std::fs::symlink_metadata(path)?;
+        let ft = md.file_type();
+        let file_type = if ft.is_dir() {
+            FileType::Directory
+        } else if ft.is_symlink() {
+            FileType::Symlink
+        } else if ft.is_file() {
+            FileType::Regular
+        } else if ft.is_fifo() {
+            FileType::FIFO
+        } else if ft.is_socket() {
+            FileType::Socket
+        } else if ft.is_block_device() {
+            FileType::BlockDevice
+        } else if ft.is_char_device() {
+            FileType::CharacterDevice
+        } else {
+            FileType::Unknown
+        };
+        let mode = md.mode();
+        let perms = FilePermissions {
+            owner_read: mode & 0o400 != 0,
+            owner_write: mode & 0o200 != 0,
+            owner_execute: mode & 0o100 != 0,
+            group_read: mode & 0o040 != 0,
+            group_write: mode & 0o020 != 0,
+            group_execute: mode & 0o010 != 0,
+            other_read: mode & 0o004 != 0,
+            other_write: mode & 0o002 != 0,
+            other_execute: mode & 0o001 != 0,
+        };
+        Ok(FileEntry {
+            path: path.display().to_string(),
+            file_type,
+            size: if ft.is_file() { md.size() } else { 0 },
+            permissions: perms,
+            owner: md.uid().to_string(),
+            group: md.gid().to_string(),
+        })
+    }
+
+    /// Scan a directory (non-recursive) into the registry.
+    /// Returns number of entries added.
+    pub fn scan_dir(&mut self, dir: &std::path::Path) -> std::io::Result<usize> {
+        let mut n = 0;
+        for item in std::fs::read_dir(dir)? {
+            let item = item?;
+            if let Ok(entry) = Self::entry_from_path(&item.path()) {
+                self.add_file(entry);
+                n += 1;
+            }
+        }
+        Ok(n)
+    }
+
+    /// Persist registry as JSON.
+    pub fn save_to(&self, path: impl AsRef<std::path::Path>) -> std::io::Result<()> {
+        let data = serde_json::to_string_pretty(self).map_err(std::io::Error::other)?;
+        std::fs::write(path, data)
+    }
+
+    /// Load persisted registry.
+    pub fn load_from(path: impl AsRef<std::path::Path>) -> std::io::Result<Self> {
+        let data = std::fs::read_to_string(path)?;
+        serde_json::from_str(&data).map_err(std::io::Error::other)
     }
 }
 
