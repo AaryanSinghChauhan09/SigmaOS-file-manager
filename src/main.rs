@@ -1,3 +1,4 @@
+#![forbid(unsafe_code)]
 //! SigmaOS-file-manager — file registry CLI.
 //!
 //! Registry state: $XDG_DATA_HOME/sigmaos/fm.json (or --state PATH).

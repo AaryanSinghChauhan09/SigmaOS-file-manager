@@ -1,3 +1,4 @@
+#![forbid(unsafe_code)]
 //! SigmaOS-file-manager - SigmaOS Component
 //!
 //! Critical system infrastructure component for SigmaOS,
