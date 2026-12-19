@@ -1,6 +1,6 @@
 ---
 name: sigmaos-file-manager-maintenance
-description: Maintain SigmaOS-file-manager (system): File manager component for SigmaOS
+description: "Maintain SigmaOS-file-manager (system): File manager component for SigmaOS"
 ---
 
 # SigmaOS-file-manager Maintenance & Parity Skill
