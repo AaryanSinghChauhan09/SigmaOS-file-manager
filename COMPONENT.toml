@@ -3,7 +3,7 @@ name = "SigmaOS-file-manager"
 tier = 2
 stability = "beta"
 language = "rust"
-description = "File manager component for SigmaOS"
+description = "File manager core - navigation, operations, previews; file registry CLI"
 upstream = []
 
 [contract]
