@@ -1,6 +1,6 @@
 # SigmaOS-file-manager Component Wiki
 
-File manager component for SigmaOS
+File manager core - navigation, operations, previews; file registry CLI
 
 ## Component contract
 
