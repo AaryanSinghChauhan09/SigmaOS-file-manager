@@ -4,7 +4,7 @@ File manager core - navigation, operations, previews; file registry CLI
 
 ## Component contract
 
-- **Provides:** sigmafilemanager
+- **Provides:** `sigmafilemanager`
 - **Maturity:** Implemented
 - **Language:** rust
 
