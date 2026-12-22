@@ -20,7 +20,7 @@
 ## 2. Connection Status (SigmaOS Fleet Interconnectivity)
 
 - **Provides:** sigmafilemanager
-- **Consolidation / Suite Status:** Consolidated into suite `file_system` (`SigmaOS-file-manager-system`)
+- **Consolidation / Suite Status:** Canonical suite `file_system`
 - **Fleet Control Plane (`SigmaOS`):** `tools-sigmaos.sh` Present · `AGENTS.md` Present · `COMPONENTS.toml` Registered
 - **GitHub Wiki Staging (`wiki/`):** Present (WARNING: contains unreplaced `$comp` placeholder)
 - **Reverse Dependents (0):** None
