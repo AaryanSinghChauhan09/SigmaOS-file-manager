@@ -4,7 +4,7 @@
 
 ## 1. Current Working Status
 
-- **Description:** File manager component for SigmaOS
+- **Description:** File manager core - navigation, operations, previews; file registry CLI
 - **Working State:** **Implemented & Tested**
 - **Component Metadata:** Name `SigmaOS-file-manager` · Version `0.1.0` · Kind `file_manager` · Category `Utilities`
 - **Declared Maturity:** `Implemented` | **Active Registry (`COMPONENTS-ACTIVE.toml`):** Yes

@@ -1,6 +1,6 @@
 # SigmaOS-file-manager
 
-- **Description:** File manager component for SigmaOS
+- **Description:** File manager core - navigation, operations, previews; file registry CLI
 - **Language:** rust · **Maturity:** Implemented
 - **Implementation:** Rust crate — 3 source file(s), ~799 non-empty LOC
 - **Tests:** `tests/` present
