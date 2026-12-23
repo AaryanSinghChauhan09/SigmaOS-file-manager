@@ -4,6 +4,7 @@ tier = 2
 stability = "beta"
 language = "rust"
 description = "File manager core - navigation, operations, previews; file registry CLI"
+license = "GPL-3.0-or-later"
 upstream = []
 
 [contract]
